@@ -17,8 +17,16 @@ Prerequisites: an NVIDIA driver for CUDA 12 or newer, the CUDA 12 toolkit (`nvcc
 Two dependencies are capped so the code runs unchanged: `warp-lang<1.18` (later wheels need a CUDA 13
 driver) and `opencv-python<4.14` (later versions reject arguments the drawing helpers pass).
 
+The weights and the mustard0 demo data are mirrored in a private lab Hugging Face repo,
+[ll4ma-lab/foundationpose](https://huggingface.co/ll4ma-lab/foundationpose) (NVIDIA non-commercial
+license, so it stays private; you need access to the ll4ma-lab org and a login: `uvx --from huggingface_hub hf auth login`). The download below puts them in
+`weights/` and `demo_data/`, where the code looks for them.
+
 ```bash
 uv sync                                     # first run compiles PyTorch3D and nvdiffrast (slow)
+uvx --from huggingface_hub hf download ll4ma-lab/foundationpose \
+    --revision 74aac21d6a0ccd67ac520d2171d28f99f201159b \
+    --include "weights/*" --include "demo_data/*" --local-dir .
 uv run python check_env.py --demo-data      # imports, mycpp, weights, demo data
 uv run python run_demo.py                   # mustard0 demo; results in debug/
 ```
