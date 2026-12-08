@@ -1,0 +1,88 @@
+[build-system]
+# setup.py builds the mycpp pybind11 extension; everything else is configured here.
+requires = ["setuptools>=64", "pybind11>=2.10"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foundationpose"
+version = "0.1.0"
+description = "FoundationPose (ll4ma-lab fork), installable with uv"
+readme = "readme.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.13"
+# Same list as requirements.txt, plus torch and the GPU extensions the readme installs by hand.
+# numpy is left unpinned (requirements.txt asks for >=2): the code also runs on numpy 1.x.
+dependencies = [
+    "torch",
+    "torchvision",
+    "pytorch3d",
+    "nvdiffrast",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "h5py",
+    "joblib",
+    "PyYAML>=6",
+    "ruamel.yaml>=0.18",
+    # The drawing helpers in Utils.py need OpenCV < 4.14: 4.14 rejects arrowedLine(tipLength=0)
+    # (draw_xyz_axis) and 5.x rejects float images in putText (debug visualizations).
+    "opencv-python<4.14",
+    "imageio",
+    "open3d",
+    "trimesh",
+    "transformations",
+    "matplotlib",
+    "pandas",
+    "Pillow",
+    "pyrender",
+    "pyOpenGL>=3.1",
+    "pyOpenGL_accelerate>=3.1",
+    "kornia>=0.7",
+    "omegaconf>=2.3",
+    "psutil",
+    "tqdm",
+    # 1.18+ wheels are built with CUDA 13 and fall back to CPU on CUDA 12 drivers (e.g. 535),
+    # but FoundationPose runs its depth-filter kernels on the GPU.
+    "warp-lang<1.18",
+    "scikit-image",
+]
+
+# The upstream modules stay where they are, with their flat imports. `uv sync` installs the
+# project in editable mode, so they still resolve to this checkout and find weights/ and
+# demo_data/ next to the code.
+[tool.setuptools]
+py-modules = ["Utils", "estimater", "datareader"]
+
+[tool.setuptools.packages.find]
+include = ["learning*"]
+namespaces = true
+
+# --------------------------------------------------------------------------- uv
+# Only used when this repo is the uv project (`uv sync` here). A project that depends on this
+# package has to declare the torch index, the pytorch3d / nvdiffrast sources and their build
+# settings itself.
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+# Neither is on PyPI as a CUDA build; both compile against the locked torch (needs nvcc).
+pytorch3d = { git = "https://github.com/facebookresearch/pytorch3d.git", rev = "33824be3cbc87a7dd1db0f6a9a9de9ac81b2d0ba" }  # v0.7.9
+nvdiffrast = { git = "https://github.com/NVlabs/nvdiffrast.git", rev = "253ac4fcea7de5f396371124af597e6cc957bfae" }  # v0.4.0
+
+# pytorch3d only has dynamic (setup.py) metadata; declaring it lets uv resolve without building.
+[[tool.uv.dependency-metadata]]
+name = "pytorch3d"
+version = "0.7.9"
+requires-dist = ["iopath"]
+
+[tool.uv.extra-build-dependencies]
+pytorch3d = [{ requirement = "torch", match-runtime = true }]
+nvdiffrast = [{ requirement = "torch", match-runtime = true }]
+
+[tool.uv.extra-build-variables]
+pytorch3d = { FORCE_CUDA = "1", TORCH_CUDA_ARCH_LIST = "7.5;8.0;8.6;8.9;9.0", MAX_JOBS = "8" }
+nvdiffrast = { TORCH_CUDA_ARCH_LIST = "7.5;8.0;8.6;8.9;9.0", MAX_JOBS = "8" }

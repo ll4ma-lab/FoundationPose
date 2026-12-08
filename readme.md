@@ -5,6 +5,26 @@ This is the official implementation of our paper to be appeared in CVPR 2024 (Hi
 
 Contributors: Bowen Wen, Wei Yang, Jan Kautz, Stan Birchfield
 
+# ll4ma-lab fork: install with uv
+
+This fork adds a `pyproject.toml` (and a `setup.py` that builds `mycpp`), so `uv sync` sets up the
+whole model-based pipeline: PyTorch 2.6 (CUDA 12.4 wheels), PyTorch3D and nvdiffrast compiled
+against it, and the `mycpp` extension. The upstream code is unchanged and still runs from this
+checkout, with weights in `weights/` and demo data in `demo_data/`.
+
+Prerequisites: an NVIDIA driver for CUDA 12 or newer, the CUDA 12 toolkit (`nvcc`, e.g.
+`/usr/local/cuda`), and the Eigen and Boost headers (`sudo apt install libeigen3-dev libboost-dev`).
+Two dependencies are capped so the code runs unchanged: `warp-lang<1.18` (later wheels need a CUDA 13
+driver) and `opencv-python<4.14` (later versions reject arguments the drawing helpers pass).
+
+```bash
+uv sync                                     # first run compiles PyTorch3D and nvdiffrast (slow)
+uv run python check_env.py --demo-data      # imports, mycpp, weights, demo data
+uv run python run_demo.py                   # mustard0 demo; results in debug/
+```
+
+Not covered: the model-free setup (Kaolin, `bundlesdf/mycuda`) and the Docker image.
+
 We present FoundationPose, a unified foundation model for 6D object pose estimation and tracking, supporting both model-based and model-free setups. Our approach can be instantly applied at test-time to a novel object without fine-tuning, as long as its CAD model is given, or a small number of reference images are captured. We bridge the gap between these two setups with a neural implicit representation that allows for effective novel view synthesis, keeping the downstream pose estimation modules invariant under the same unified framework. Strong generalizability is achieved via large-scale synthetic training, aided by a large language model (LLM), a novel transformer-based architecture, and contrastive learning formulation. Extensive evaluation on multiple public datasets involving challenging scenarios and objects indicate our unified approach outperforms existing methods specialized for each task by a large margin. In addition, it even achieves comparable results to instance-level methods despite the reduced assumptions.
 
 
