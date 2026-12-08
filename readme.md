@@ -31,6 +31,14 @@ uv run python check_env.py --demo-data      # imports, mycpp, weights, demo data
 uv run python run_demo.py                   # mustard0 demo; results in debug/
 ```
 
+Live, on a RealSense camera: draw a box around the object, and it registers it against the mesh (meters) and
+tracks it. Keys and options are in `run_realsense.py --help`.
+
+```bash
+uv sync --extra realsense                   # adds pyrealsense2 (a plain `uv sync` removes it again)
+uv run python run_realsense.py --mesh_file path/to/object.obj [--symmetry_tfs symmetries.txt]
+```
+
 Not covered: the model-free setup (Kaolin, `bundlesdf/mycuda`) and the Docker image.
 
 We present FoundationPose, a unified foundation model for 6D object pose estimation and tracking, supporting both model-based and model-free setups. Our approach can be instantly applied at test-time to a novel object without fine-tuning, as long as its CAD model is given, or a small number of reference images are captured. We bridge the gap between these two setups with a neural implicit representation that allows for effective novel view synthesis, keeping the downstream pose estimation modules invariant under the same unified framework. Strong generalizability is achieved via large-scale synthetic training, aided by a large language model (LLM), a novel transformer-based architecture, and contrastive learning formulation. Extensive evaluation on multiple public datasets involving challenging scenarios and objects indicate our unified approach outperforms existing methods specialized for each task by a large margin. In addition, it even achieves comparable results to instance-level methods despite the reduced assumptions.

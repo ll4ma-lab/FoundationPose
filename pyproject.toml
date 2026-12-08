@@ -47,6 +47,9 @@ dependencies = [
     "scikit-image",
 ]
 
+[project.optional-dependencies]
+realsense = ["pyrealsense2"]  # run_realsense.py
+
 # The upstream modules stay where they are, with their flat imports. `uv sync` installs the
 # project in editable mode, so they still resolve to this checkout and find weights/ and
 # demo_data/ next to the code.

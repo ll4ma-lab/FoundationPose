@@ -537,6 +537,11 @@ dependencies = [
     { name = "warp-lang" },
 ]
 
+[package.optional-dependencies]
+realsense = [
+    { name = "pyrealsense2" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "h5py" },
@@ -554,6 +559,7 @@ requires-dist = [
     { name = "psutil" },
     { name = "pyopengl", specifier = ">=3.1" },
     { name = "pyopengl-accelerate", specifier = ">=3.1" },
+    { name = "pyrealsense2", marker = "extra == 'realsense'" },
     { name = "pyrender" },
     { name = "pytorch3d", git = "https://github.com/facebookresearch/pytorch3d.git?rev=33824be3cbc87a7dd1db0f6a9a9de9ac81b2d0ba" },
     { name = "pyyaml", specifier = ">=6" },
@@ -568,6 +574,7 @@ requires-dist = [
     { name = "trimesh" },
     { name = "warp-lang", specifier = "<1.18" },
 ]
+provides-extras = ["realsense"]
 
 [[package]]
 name = "freetype-py"
@@ -2071,6 +2078,21 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz", hash = "sha256:928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36", size = 1050487, upload-time = "2026-09-20T20:59:05.609Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl", hash = "sha256:ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4", size = 126420, upload-time = "2026-09-20T20:59:04.025Z" },
+]
+
+[[package]]
+name = "pyrealsense2"
+version = "2.59.2.11152"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/4f/ba02953232fa4cca13f8dad69591765904912ae84d414498b56a7473d9f8/pyrealsense2-2.59.2.11152-cp310-cp310-manylinux1_x86_64.whl", hash = "sha256:f7cb9a43475749558509cb422660f1351997358d8e390bfd3f6b9a3c153b0268", size = 13588415, upload-time = "2026-11-15T10:43:13.193Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/02/2e01d60e08eaa23b3b64554cd8a1f629b663c3cf52ce8b448e2152e06c9b/pyrealsense2-2.59.2.11152-cp310-cp310-manylinux2014_aarch64.whl", hash = "sha256:ccc1d1da3f9a0ab90560443b35e4b987254515930b43825b55984aedc25d22f5", size = 7041401, upload-time = "2026-11-15T10:43:18.264Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/ca/af85dff172514f4410237fb61fd58ed78c699298f7d88cd50c76fdf63315/pyrealsense2-2.59.2.11152-cp310-cp310-win_amd64.whl", hash = "sha256:421d41a0a1a6322074a4862cc7debe2d5c9136e8547f68b27fe1d88079d43157", size = 9432149, upload-time = "2026-11-15T10:43:24.48Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/de/25c97112f58d7948a8719372106e538f642990ee2b13ea073cbe8d3ebfad/pyrealsense2-2.59.2.11152-cp311-cp311-manylinux1_x86_64.whl", hash = "sha256:26fda8dac66ba838916e4457b2a639199c494ac876a9748008ca18668f0adf78", size = 13591723, upload-time = "2026-11-15T10:43:31.625Z" },
+    { url = "https://files.pythonhosted.org/packages/be/f7/2bcddfac2974a50747210030709a254c183644aef4f0cfa61518a16771ac/pyrealsense2-2.59.2.11152-cp311-cp311-win_amd64.whl", hash = "sha256:68a4d7694ef2551f1869e676ccd95c5e04a75f31c2dd5ce3da4a50f0a65513e5", size = 9433284, upload-time = "2026-11-15T10:43:37.117Z" },
+    { url = "https://files.pythonhosted.org/packages/61/7b/e3db3b332285be200af5471e403d972c5e6b4025624d0fc24accde795761/pyrealsense2-2.59.2.11152-cp312-cp312-manylinux1_x86_64.whl", hash = "sha256:d857fac9394976f2153a2267112ed37cb025e979c62e7ac24bd0bfe753bc4b01", size = 13592712, upload-time = "2026-11-15T10:43:44.656Z" },
+    { url = "https://files.pythonhosted.org/packages/30/05/ac7949426a8760dda48064e52456953d41005df6db4fd66b8aa7d226cc64/pyrealsense2-2.59.2.11152-cp312-cp312-manylinux2014_aarch64.whl", hash = "sha256:8cb93213c15ada1d2e31abe1ffcc424e70896db82b9781c08adc03df10547a72", size = 7273976, upload-time = "2026-11-15T10:43:51.127Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/e8/9c79c5894ad955146eec545c6eb800bead77778f324734524050bd465826/pyrealsense2-2.59.2.11152-cp312-cp312-win_amd64.whl", hash = "sha256:a70f9ba2482d2fe8cda29909573bbd242a4c0e55f4bd6db2ec776bbbbb7ba07f", size = 9433797, upload-time = "2026-11-15T10:43:59.123Z" },
 ]
 
 [[package]]
